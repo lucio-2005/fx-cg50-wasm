@@ -23,7 +23,12 @@
 
 void* m3_HostStackBase (void)
 {
+#ifdef d_m3HostStackBase
+    // PythonExtra: gint knows where the stack ends
+    return d_m3HostStackBase();
+#else
     return NULL;
+#endif
 }
 
 void m3_HostInstallInterruptHandler (IM3Runtime io_runtime)

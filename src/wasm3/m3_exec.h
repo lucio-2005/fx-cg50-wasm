@@ -1978,6 +1978,16 @@ d_m3Op(Loop)
         // linear memory pointer needs refreshed here because the block it's looping over
         // can potentially invoke the grow operation.
         _mem = memory->mallocated;
+
+#ifdef d_m3LoopYield
+        // PythonExtra: let the host interrupt loops that make no calls
+        if (r == _pc) {
+            m3ret_t trap = d_m3LoopYield();
+            if (M3_UNLIKELY(trap)) {
+                newTrap(trap);
+            }
+        }
+#endif
     } while (r == _pc);
 
 #if d_m3HasStackSwitching

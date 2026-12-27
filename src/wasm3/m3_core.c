@@ -37,11 +37,13 @@ void m3_Abort (const char* message)
     abort();
 }
 
+#ifndef m3_Yield // PythonExtra: can be an inline function
 M3_WEAK
 M3Result m3_Yield ()
 {
     return m3Err_none;
 }
+#endif
 
 #if d_m3LogTimestamps
 
