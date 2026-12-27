@@ -1,5 +1,5 @@
-# Builds the module and keeps it with the run for 14 days. When a release is
-# published, the module and a zip with the other files are attached to it.
+# Builds wasm.mpy, and examples.zip with the other files. They're kept with the
+# run for 14 days. When a release is published, they're also attached to it.
 name: Build
 
 on:
@@ -22,9 +22,14 @@ jobs:
       - run: ./build.sh
       - uses: actions/upload-artifact@v7
         with:
-          name: module
+          path: wasm.mpy
+          archive: false # not in a zip
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v7
+        with:
+          name: examples # GitHub makes examples.zip
           path: |
-            *.mpy
             *.py
             *.wasm
             LICENSE
@@ -42,11 +47,11 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: module
+          merge-multiple: true
       - env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           VERSION: ${{ github.event.release.tag_name }}
         run: |
           zip examples.zip ./*.py ./*.wasm LICENSE THIRD-PARTY.md
-          gh release upload "$VERSION" ./*.mpy examples.zip --clobber
+          gh release upload "$VERSION" wasm.mpy examples.zip --clobber

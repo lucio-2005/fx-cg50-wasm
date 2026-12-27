@@ -67,7 +67,7 @@ With [Docker](https://docs.docker.com/get-started/get-docker/) installed, on Lin
 
 If you have the [fxSDK](https://git.planet-casio.com/Lephenixnoir/fxsdk) and the Python packages `pyelftools` and `ar`, run `make` instead.
 
-GitHub Actions also builds every push to `main` and every pull request. The files are at the bottom of the run's page, in the **Actions** tab. When a release is published, `wasm.mpy` and `examples.zip` are attached to it.
+GitHub Actions also builds every push to `main` and every pull request. `wasm.mpy` and `examples.zip` are at the bottom of the run's page, in the **Actions** tab. When a release is published, they're also attached to it.
 
 | File | |
 |-|-|
