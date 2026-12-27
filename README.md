@@ -9,8 +9,10 @@ It works with [PythonExtra+](https://github.com/lucio-2005/PythonExtra-Plus) 1.0
 ## Installing
 
 1. Back up your calculator, as a bug in a C module can crash it.
-2. Download the zip from the [latest release](../../releases/latest), or [build the module](#building).
-3. Copy `wasm.mpy` to the calculator by USB. The other files are optional:
+2. Download `wasm.mpy` from the [latest release](../../releases/latest), or [build it](#building).
+3. Copy it to the calculator by USB.
+
+The release also has `examples.zip`, with these files and the licences. Copy the ones that you want to the calculator, next to `wasm.mpy`:
 
 | Files | |
 |-|-|
@@ -65,7 +67,7 @@ With [Docker](https://docs.docker.com/get-started/get-docker/) installed, on Lin
 
 If you have the [fxSDK](https://git.planet-casio.com/Lephenixnoir/fxsdk) and the Python packages `pyelftools` and `ar`, run `make` instead.
 
-GitHub Actions also builds every push to `main` and every pull request. The files are at the bottom of the run's page, in the **Actions** tab. When a release is published, a zip with them is attached to it.
+GitHub Actions also builds every push to `main` and every pull request. The files are at the bottom of the run's page, in the **Actions** tab. When a release is published, `wasm.mpy` and `examples.zip` are attached to it.
 
 | File | |
 |-|-|

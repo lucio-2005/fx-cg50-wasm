@@ -1,5 +1,5 @@
 # Builds the module and keeps it with the run for 14 days. When a release is
-# published, a zip with the files for the calculator is attached to it.
+# published, the module and a zip with the other files are attached to it.
 name: Build
 
 on:
@@ -38,7 +38,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
-      contents: write # to attach the zip to the release
+      contents: write # to attach the files to the release
     steps:
       - uses: actions/download-artifact@v8
         with:
@@ -47,7 +47,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           VERSION: ${{ github.event.release.tag_name }}
-          ZIP: ${{ github.event.repository.name }}.zip
         run: |
-          zip "$ZIP" ./*.mpy ./*.py ./*.wasm LICENSE THIRD-PARTY.md
-          gh release upload "$VERSION" "$ZIP" --clobber
+          zip examples.zip ./*.py ./*.wasm LICENSE THIRD-PARTY.md
+          gh release upload "$VERSION" ./*.mpy examples.zip --clobber
