@@ -1,0 +1,53 @@
+# Builds the module and keeps it with the run for 14 days. When a release is
+# published, a zip with the files for the calculator is attached to it.
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: module
+          path: |
+            *.mpy
+            *.py
+            *.wasm
+            LICENSE
+            THIRD-PARTY.md
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write # to attach the zip to the release
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: module
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ github.event.release.tag_name }}
+          ZIP: ${{ github.event.repository.name }}.zip
+        run: |
+          zip "$ZIP" ./*.mpy ./*.py ./*.wasm LICENSE THIRD-PARTY.md
+          gh release upload "$VERSION" "$ZIP" --clobber

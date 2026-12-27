@@ -1,0 +1,4 @@
+/.pythonextra/
+/build/
+.mpy_ld_cache/
+*.mpy
